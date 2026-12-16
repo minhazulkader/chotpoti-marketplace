@@ -19,17 +19,17 @@ function BrowseInner() {
     api.get(`/api/products?${q}`).then(setData).catch(e => setError(e.message)).finally(() => setLoading(false));
   }, [search, category, sort, minPrice, maxPrice, page]);
 
-  const input = 'w-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-red-500';
+  const input = 'w-full min-h-11 bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-3 py-2.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-red-500';
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <h1 className="text-3xl sm:text-4xl font-black">Browse Chotpoti</h1>
       <p className="text-zinc-500 dark:text-zinc-400 mt-1">Approved chotpoti and fuska from local vendors.</p>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-6">
-        <label className="relative lg:col-span-2"><Search size={16} className="absolute left-3 top-3.5 text-zinc-400" /><input value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} placeholder="Search by product name" className={`${input} pl-9`} /></label>
-        <select value={category} onChange={e => { setCategory(e.target.value); setPage(1); }} className={input}><option value="">All categories</option><option>Chotpoti</option><option>Fuska</option></select>
-        <select value={sort} onChange={e => setSort(e.target.value)} className={input}><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
-        <div className="flex gap-2"><input type="number" min="0" value={minPrice} onChange={e => { setMinPrice(e.target.value); setPage(1); }} placeholder="Min ৳" className={input} /><input type="number" min="0" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max ৳" className={input} /></div>
+        <label className="relative lg:col-span-2"><Search size={16} className="absolute left-3 top-3.5 text-zinc-400" /><input aria-label="Search by product name" value={search} onChange={e => { setSearch(e.target.value); setPage(1); }} placeholder="Search by product name" className={`${input} pl-9`} /></label>
+        <select aria-label="Category" value={category} onChange={e => { setCategory(e.target.value); setPage(1); }} className={input}><option value="">All categories</option><option>Chotpoti</option><option>Fuska</option></select>
+        <select aria-label="Sort products" value={sort} onChange={e => setSort(e.target.value)} className={input}><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option></select>
+        <div className="flex gap-2"><input aria-label="Minimum price" inputMode="decimal" type="number" min="0" value={minPrice} onChange={e => { setMinPrice(e.target.value); setPage(1); }} placeholder="Min ৳" className={input} /><input aria-label="Maximum price" inputMode="decimal" type="number" min="0" value={maxPrice} onChange={e => { setMaxPrice(e.target.value); setPage(1); }} placeholder="Max ৳" className={input} /></div>
       </div>
 
       {error && <p className="mt-6 bg-red-100 text-red-800 dark:bg-red-950 rounded-xl px-4 py-3 text-sm">Could not load products: {error}</p>}
@@ -39,9 +39,9 @@ function BrowseInner() {
       </div>
       {!loading && data.items.length === 0 && !error && <div className="text-center py-16 bg-white dark:bg-[#241010] rounded-2xl border border-dashed border-red-200 mt-4"><p className="font-bold">Nothing matches those filters</p><p className="text-sm text-zinc-500 mt-1">Try a different search or clear the price range.</p></div>}
       {data.pages > 1 && <div className="flex justify-center gap-2 mt-8">
-        <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="px-4 py-2 rounded-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 text-sm font-bold disabled:opacity-40">Previous</button>
-        <span className="px-3 py-2 text-sm font-bold">{page} / {data.pages}</span>
-        <button disabled={page >= data.pages} onClick={() => setPage(page + 1)} className="px-4 py-2 rounded-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 text-sm font-bold disabled:opacity-40">Next</button>
+        <button disabled={page <= 1} aria-label="Previous page" onClick={() => setPage(page - 1)} className="min-h-11 px-4 py-2 rounded-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 text-sm font-bold disabled:opacity-40">Previous</button>
+        <span className="inline-flex min-h-11 items-center px-3 text-sm font-bold">{page} / {data.pages}</span>
+        <button disabled={page >= data.pages} aria-label="Next page" onClick={() => setPage(page + 1)} className="min-h-11 px-4 py-2 rounded-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 text-sm font-bold disabled:opacity-40">Next</button>
       </div>}
     </div>
   );

@@ -10,7 +10,7 @@ function LoginForm() {
   const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
   const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const input = 'w-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-red-500';
+  const input = 'w-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-4 py-3 text-base sm:text-sm outline-none focus:ring-2 focus:ring-red-500';
 
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError('');
@@ -31,14 +31,20 @@ function LoginForm() {
         </button>
         <div className="flex items-center gap-3 my-5 text-xs text-zinc-400"><span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />or with email<span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" /></div>
         <form onSubmit={submit} className="space-y-3">
-          <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className={input} />
-          <div className="relative">
-            <input type={showPassword ? 'text' : 'password'} required value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className={`${input} pr-11`} />
-            <button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 cursor-pointer">
+          <div>
+            <label htmlFor="login-email" className="text-xs font-bold text-zinc-500">Email</label>
+            <input id="login-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className={`${input} mt-1`} />
+          </div>
+          <div>
+            <label htmlFor="login-password" className="text-xs font-bold text-zinc-500">Password</label>
+            <div className="relative mt-1">
+            <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className={`${input} pr-11`} />
+            <button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword} className="absolute inset-y-0 right-0 flex min-w-11 items-center justify-center text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 cursor-pointer">
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
+            </div>
           </div>
-          {error && <p className="text-sm bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">{error}</p>}
+          {error && <p role="alert" className="text-sm bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">{error}</p>}
           <button disabled={busy} className="w-full bg-gradient-to-r from-red-700 to-red-600 text-white font-bold py-3 rounded-full disabled:opacity-50">{busy ? 'Logging in…' : 'Log in'}</button>
         </form>
         <p className="text-sm text-center mt-5 text-zinc-500">No account? <Link href="/signup" className="text-red-600 font-bold">Sign up</Link></p>

@@ -14,11 +14,11 @@ export default function Footer() {
         </div>
         <div className="text-sm flex flex-col gap-2">
           <p className="font-bold text-white">Explore</p>
-          <Link href="/browse">Browse Chotpoti</Link><Link href="/browse?category=Fuska">Fuska</Link><Link href="/signup">Become a vendor</Link>
+          <Link href="/browse" className="py-3">Browse Chotpoti</Link><Link href="/browse?category=Fuska" className="py-3">Fuska</Link><Link href="/signup" className="py-3">Become a vendor</Link>
         </div>
         <div className="text-sm flex flex-col gap-2">
           <p className="font-bold text-white">Account</p>
-          <Link href="/login">Log in</Link><Link href="/signup">Sign up</Link><Link href="/dashboard">Dashboard</Link>
+          <Link href="/login" className="py-3">Log in</Link><Link href="/signup" className="py-3">Sign up</Link><Link href="/dashboard" className="py-3">Dashboard</Link>
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-red-100/40">© {year} Chotpoti & Fuska Marketplace</div>

@@ -32,13 +32,25 @@ export default function AddProduct() {
       <form onSubmit={submit} className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-4">
           {preview ? <img src={preview} alt="" className="w-20 h-20 rounded-2xl object-cover" /> : <span className="w-20 h-20 rounded-2xl bg-red-100 dark:bg-red-950 grid place-items-center text-red-600"><Camera /></span>}
-          <div><input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="hidden" id="prod-img" /><label htmlFor="prod-img" className="text-sm font-bold text-red-600 cursor-pointer">{uploading ? 'Uploading…' : 'Upload product image'}</label><p className="text-xs text-zinc-400 mt-1">Via ImgBB · max 5MB</p></div>
+          <div><input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="peer sr-only" id="prod-img" /><label htmlFor="prod-img" className="inline-flex min-h-11 items-center text-sm font-bold text-red-600 cursor-pointer rounded peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-1">{uploading ? 'Uploading…' : 'Upload product image'}</label><p className="text-xs text-zinc-400 mt-1">Via ImgBB · max 5MB</p></div>
         </div>
-        <input required value={form.name} onChange={set('name')} placeholder="Product name" className={inputCls} />
-        <textarea required value={form.description} onChange={set('description')} placeholder="Description — ingredients, spice level, portion size…" className={inputCls} rows={4} />
+        <div>
+          <label htmlFor="product-name" className="text-xs font-bold text-zinc-500">Product name</label>
+          <input id="product-name" required value={form.name} onChange={set('name')} placeholder="Product name" className={`${inputCls} mt-1`} />
+        </div>
+        <div>
+          <label htmlFor="product-description" className="text-xs font-bold text-zinc-500">Description</label>
+          <textarea id="product-description" required value={form.description} onChange={set('description')} placeholder="Description — ingredients, spice level, portion size…" className={`${inputCls} mt-1`} rows={4} />
+        </div>
         <div className="grid grid-cols-2 gap-3">
-          <input required type="number" min="1" step="1" value={form.price} onChange={set('price')} placeholder="Price (৳)" className={inputCls} />
-          <select value={form.category} onChange={set('category')} className={inputCls}><option>Chotpoti</option><option>Fuska</option></select>
+          <div>
+            <label htmlFor="product-price" className="text-xs font-bold text-zinc-500">Price (৳)</label>
+            <input id="product-price" required type="number" inputMode="decimal" min="1" step="1" value={form.price} onChange={set('price')} placeholder="Price (৳)" className={`${inputCls} mt-1`} />
+          </div>
+          <div>
+            <label htmlFor="product-category" className="text-xs font-bold text-zinc-500">Category</label>
+            <select id="product-category" value={form.category} onChange={set('category')} className={`${inputCls} mt-1`}><option>Chotpoti</option><option>Fuska</option></select>
+          </div>
         </div>
         {error && <p className="text-sm bg-red-50 dark:bg-red-950 text-red-700 rounded-xl px-3 py-2">{error} {error.includes('Premium') && <Link href="/dashboard/vendor/premium" className="font-bold underline">Go to Premium</Link>}</p>}
         <button disabled={busy || uploading} className={btnPrimary}>{busy ? 'Adding…' : 'Add product'}</button>

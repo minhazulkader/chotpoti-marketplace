@@ -10,9 +10,9 @@ export default function AdminSettings() {
     <div className="max-w-xl">
       <PageHeader title="Settings" subtitle="Admin account settings. Marketplace-wide configuration lives in server environment variables." />
       <form onSubmit={save} className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-2xl p-6 space-y-4">
-        <div><label className="text-xs font-bold text-zinc-500">Admin name</label><input value={name} onChange={e => setName(e.target.value)} className={`${inputCls} mt-1`} /></div>
-        <div><label className="text-xs font-bold text-zinc-500">Email</label><input value={me?.email || ''} disabled className={`${inputCls} mt-1 opacity-60`} /></div>
-        <div><label className="text-xs font-bold text-zinc-500">Profile image URL</label><input value={image} onChange={e => setImage(e.target.value)} className={`${inputCls} mt-1`} /></div>
+        <div><label htmlFor="settings-name" className="text-xs font-bold text-zinc-500">Admin name</label><input id="settings-name" autoComplete="name" value={name} onChange={e => setName(e.target.value)} className={`${inputCls} mt-1`} /></div>
+        <div><label htmlFor="settings-email" className="text-xs font-bold text-zinc-500">Email</label><input id="settings-email" type="email" autoComplete="email" value={me?.email || ''} disabled className={`${inputCls} mt-1 opacity-60`} /></div>
+        <div><label htmlFor="settings-image" className="text-xs font-bold text-zinc-500">Profile image URL</label><input id="settings-image" value={image} onChange={e => setImage(e.target.value)} className={`${inputCls} mt-1`} /></div>
         {msg && <p className="text-sm bg-red-50 dark:bg-red-950 rounded-xl px-3 py-2">{msg}</p>}
         <button className={btnPrimary}>Save settings</button>
       </form>

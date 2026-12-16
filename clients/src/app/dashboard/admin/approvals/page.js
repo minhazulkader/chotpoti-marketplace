@@ -11,7 +11,7 @@ export default function Approvals() {
   const tabs = [{ v: 'pending', l: 'Pending' }, { v: 'approved', l: 'Approved' }, { v: 'rejected', l: 'Rejected' }];
   return (
     <div>
-      <PageHeader title="Product Approvals" subtitle="Only approved products appear in the public marketplace." action={<div className="flex gap-1.5">{tabs.map(t => <button key={t.v} onClick={() => setTab(t.v)} className={`px-4 py-2 rounded-full text-sm font-bold ${tab === t.v ? 'bg-red-600 text-white' : 'bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900'}`}>{t.l}</button>)}</div>} />
+      <PageHeader title="Product Approvals" subtitle="Only approved products appear in the public marketplace." action={<div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter products by approval status">{tabs.map(t => <button type="button" role="tab" aria-selected={tab === t.v} key={t.v} onClick={() => setTab(t.v)} className={`inline-flex min-h-11 items-center px-4 py-2 rounded-full text-sm font-bold ${tab === t.v ? 'bg-red-600 text-white' : 'bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900'}`}>{t.l}</button>)}</div>} />
       {error && <p className="mb-4 text-sm bg-red-50 dark:bg-red-950 text-red-700 rounded-xl px-4 py-3">{error}</p>}
       {items.length === 0 ? <EmptyState title={`No ${tab} products`} text="Products will appear here when vendors submit them." /> :
       <div className="grid md:grid-cols-2 gap-4">{items.map(p => (

@@ -34,11 +34,11 @@ function ProductDetailInner() {
         <p className="text-3xl font-black text-red-700 dark:text-red-400 mt-5">{formatPrice(p.price)}</p>
 
         <div className="mt-6 bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-2xl p-5">
-          <p className="font-bold text-sm"> quantity</p>
-          <div className="flex items-center gap-3 mt-2">
-            <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-10 h-10 rounded-full border border-red-200 grid place-items-center"><Minus size={16} /></button>
-            <span className="font-black text-lg w-8 text-center">{qty}</span>
-            <button onClick={() => setQty(qty + 1)} className="w-10 h-10 rounded-full border border-red-200 grid place-items-center"><Plus size={16} /></button>
+          <p className="font-bold text-sm">Quantity</p>
+          <div className="flex flex-wrap items-center gap-3 mt-2">
+            <button type="button" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))} className="w-11 h-11 shrink-0 rounded-full border border-red-200 grid place-items-center"><Minus size={16} /></button>
+            <span aria-live="polite" aria-label={`Quantity ${qty}`} className="font-black text-lg w-8 text-center">{qty}</span>
+            <button type="button" aria-label="Increase quantity" onClick={() => setQty(qty + 1)} className="w-11 h-11 shrink-0 rounded-full border border-red-200 grid place-items-center"><Plus size={16} /></button>
             <span className="ml-auto font-bold">Total: {formatPrice(p.price * qty)}</span>
           </div>
           <button disabled={busy} onClick={order} className="mt-4 w-full bg-gradient-to-r from-red-700 to-red-600 text-white font-bold py-3 rounded-full disabled:opacity-50">{busy ? 'Placing order…' : user ? 'Place order' : 'Log in to order'}</button>
