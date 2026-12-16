@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# Next.js / build outputs
+.next/
+out/
+build/
+dist/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment & secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+!.env.local.example
+*.pem
+*.key
+
+# logs & misc
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

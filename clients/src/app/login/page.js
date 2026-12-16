@@ -1,0 +1,42 @@
+'use client';
+import { Suspense, useState } from 'react';
+import Link from 'next/link';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { signIn, signInWithGoogle } from '@/lib/auth-client';
+
+function LoginForm() {
+  const router = useRouter(); const params = useSearchParams();
+  const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
+  const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  const input = 'w-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-red-500';
+
+  async function submit(e) {
+    e.preventDefault(); setBusy(true); setError('');
+    const { error } = await signIn.email({ email, password });
+    setBusy(false);
+    if (error) return setError(error.message || 'Login failed');
+    router.push(params.get('redirect') || '/dashboard'); router.refresh();
+  }
+  async function google() { await signInWithGoogle(params.get('redirect') || '/dashboard'); }
+
+  return (
+    <div className="max-w-md mx-auto px-4 py-14">
+      <div className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-3xl p-7 shadow-sm">
+        <h1 className="text-2xl font-black">Welcome back</h1>
+        <p className="text-sm text-zinc-500 mt-1">Log in to order, sell, or manage your dashboard.</p>
+        <button onClick={google} className="mt-6 w-full border border-zinc-200 dark:border-zinc-700 rounded-full py-3 text-sm font-bold flex items-center justify-center gap-2 hover:bg-zinc-50 dark:hover:bg-zinc-800">
+          <span className="font-black">G</span> Continue with Google
+        </button>
+        <div className="flex items-center gap-3 my-5 text-xs text-zinc-400"><span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />or with email<span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" /></div>
+        <form onSubmit={submit} className="space-y-3">
+          <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className={input} />
+          <input type="password" required value={password} onChange={e => setPassword(e.target.value)} placeholder="Password" className={input} />
+          {error && <p className="text-sm bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">{error}</p>}
+          <button disabled={busy} className="w-full bg-gradient-to-r from-red-700 to-red-600 text-white font-bold py-3 rounded-full disabled:opacity-50">{busy ? 'Logging in…' : 'Log in'}</button>
+        </form>
+        <p className="text-sm text-center mt-5 text-zinc-500">No account? <Link href="/signup" className="text-red-600 font-bold">Sign up</Link></p>
+      </div>
+    </div>
+  );
+}
+export default function LoginPage() { return <Suspense><LoginForm /></Suspense>; }
