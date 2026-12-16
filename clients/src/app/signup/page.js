@@ -40,7 +40,7 @@ function SignupForm() {
       <div className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-3xl p-7 shadow-sm">
         <h1 className="text-2xl font-black">Create your account</h1>
         <p className="text-sm text-zinc-500 mt-1">Order as a customer, or register as a vendor to sell.</p>
-        <button onClick={() => signInWithGoogle('/dashboard')} className="mt-6 w-full border border-zinc-200 dark:border-zinc-700 rounded-full py-3 text-sm font-bold">Continue with Google</button>
+        <button onClick={() => signInWithGoogle('/dashboard')} className="mt-6 w-full border border-zinc-200 dark:border-zinc-700 rounded-full py-3 text-sm font-bold cursor-pointer">Continue with Google</button>
         <div className="flex items-center gap-3 my-5 text-xs text-zinc-400"><span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" />or<span className="flex-1 border-t border-zinc-200 dark:border-zinc-800" /></div>
 
         <div className="flex items-center gap-4">
