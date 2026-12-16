@@ -2,7 +2,7 @@
 import { Suspense, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Camera, X } from 'lucide-react';
+import { Camera, X, Eye, EyeOff } from 'lucide-react';
 import { signUp, signIn, signInWithGoogle } from '@/lib/auth-client';
 import { uploadImage } from '@/lib/api';
 
@@ -12,6 +12,7 @@ function SignupForm() {
   const [role, setRole] = useState(params.get('role') === 'vendor' ? 'vendor' : 'user');
   const [imageUrl, setImageUrl] = useState(''); const [preview, setPreview] = useState('');
   const [uploading, setUploading] = useState(false); const [error, setError] = useState(''); const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const fileRef = useRef(null);
   const input = 'w-full bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-red-500';
 
@@ -56,7 +57,12 @@ function SignupForm() {
         <form onSubmit={submit} className="space-y-3 mt-5">
           <input required value={name} onChange={e => setName(e.target.value)} placeholder="Full name" className={input} />
           <input type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="Email" className={input} />
-          <input type="password" required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Password (min 8 characters)" className={input} />
+          <div className="relative">
+            <input type={showPassword ? 'text' : 'password'} required minLength={8} value={password} onChange={e => setPassword(e.target.value)} placeholder="Password (min 8 characters)" className={`${input} pr-11`} />
+            <button type="button" onClick={() => setShowPassword(v => !v)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 flex items-center pr-3 text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300 cursor-pointer">
+              {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </div>
           <div>
             <p className="text-xs font-bold text-zinc-500 mb-1.5">I am joining as</p>
             <div className="grid grid-cols-2 gap-2">
