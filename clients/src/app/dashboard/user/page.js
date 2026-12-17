@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ShoppingBag, Clock, CheckCircle2, XCircle } from 'lucide-react';
 import { api, formatPrice, formatDate, Badge } from '@/lib/api';
@@ -7,7 +7,36 @@ import { PageHeader, StatCard, EmptyState } from '@/components/DashboardShell';
 
 export default function UserOverview() {
   const [stats, setStats] = useState(null); const [orders, setOrders] = useState([]);
-  useEffect(() => { api.get('/api/dashboard/stats').then(setStats).catch(() => {}); api.get('/api/orders/my').then(setOrders).catch(() => {}); }, []);
+  const pollInFlightRef = useRef(false); const mountedRef = useRef(false);
+  // silent=true is used by background polling: it skips overlapping requests
+  // and keeps the last successfully fetched stats/orders on any failure.
+  async function load(silent = false) {
+    if (silent && pollInFlightRef.current) return;
+    pollInFlightRef.current = true;
+    try {
+      const [statsRes, ordersRes] = await Promise.allSettled([api.get('/api/dashboard/stats'), api.get('/api/orders/my')]);
+      if (!mountedRef.current) return;
+      if (statsRes.status === 'fulfilled') setStats(statsRes.value);
+      if (ordersRes.status === 'fulfilled') setOrders(ordersRes.value);
+    } finally { pollInFlightRef.current = false; }
+  }
+  useEffect(() => {
+    mountedRef.current = true;
+    load();
+    let intervalId = null;
+    const startPolling = () => {
+      if (intervalId) return;
+      intervalId = setInterval(() => { if (!document.hidden) load(true); }, 5000);
+    };
+    const stopPolling = () => { if (intervalId) { clearInterval(intervalId); intervalId = null; } };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') { load(true); startPolling(); }
+      else stopPolling();
+    };
+    startPolling();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => { mountedRef.current = false; stopPolling(); document.removeEventListener('visibilitychange', onVisibilityChange); };
+  }, []);
   return (
     <div>
       <PageHeader title="Overview" subtitle="Your orders at a glance." />
