@@ -1,9 +1,9 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Camera } from 'lucide-react';
-import { api, uploadImage } from '@/lib/api';
+import { api, uploadImage, validateImageFile, ACCEPTED_IMAGE_ACCEPT } from '@/lib/api';
 import { PageHeader, inputCls, btnPrimary } from '@/components/DashboardShell';
 
 export default function AddProduct() {
@@ -12,11 +12,30 @@ export default function AddProduct() {
   const [preview, setPreview] = useState(''); const [error, setError] = useState(''); const [busy, setBusy] = useState(false); const [uploading, setUploading] = useState(false);
   const fileRef = useRef(null);
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
+  const previewRef = useRef('');
+  function showLocalPreview(file) {
+    if (previewRef.current.startsWith('blob:')) URL.revokeObjectURL(previewRef.current);
+    const url = URL.createObjectURL(file);
+    previewRef.current = url; setPreview(url);
+  }
+  function clearLocalPreview() {
+    if (previewRef.current.startsWith('blob:')) URL.revokeObjectURL(previewRef.current);
+    previewRef.current = ''; setPreview('');
+  }
+  useEffect(() => () => { if (previewRef.current.startsWith('blob:')) URL.revokeObjectURL(previewRef.current); }, []);
 
   async function onFile(e) {
     const f = e.target.files?.[0]; if (!f) return;
-    setPreview(URL.createObjectURL(f)); setUploading(true); setError('');
-    try { const url = await uploadImage(f); setForm(prev => ({ ...prev, image: url })); } catch (err) { setError(err.message); setPreview(''); } finally { setUploading(false); }
+    const validationError = validateImageFile(f);
+    if (validationError) { setError(validationError); e.target.value = ''; return; }
+    showLocalPreview(f); setUploading(true); setError('');
+    try { const url = await uploadImage(f); setForm(prev => ({ ...prev, image: url })); }
+    catch (err) { setError(err.message || 'Image upload failed. Please try again.'); clearLocalPreview(); }
+    finally { setUploading(false); }
+  }
+  function onImageUrl(e) {
+    setForm(prev => ({ ...prev, image: e.target.value }));
+    if (previewRef.current) clearLocalPreview();
   }
   async function submit(e) {
     e.preventDefault(); setBusy(true); setError('');
@@ -31,8 +50,16 @@ export default function AddProduct() {
       <PageHeader title="Add Product" subtitle="New products are pending until an admin approves them. Premium required." />
       <form onSubmit={submit} className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-2xl p-6 space-y-4">
         <div className="flex items-center gap-4">
-          {preview ? <img src={preview} alt="" className="w-20 h-20 rounded-2xl object-cover" /> : <span className="w-20 h-20 rounded-2xl bg-red-100 dark:bg-red-950 grid place-items-center text-red-600"><Camera /></span>}
-          <div><input ref={fileRef} type="file" accept="image/*" onChange={onFile} className="peer sr-only" id="prod-img" /><label htmlFor="prod-img" className="inline-flex min-h-11 items-center text-sm font-bold text-red-600 cursor-pointer rounded peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-1">{uploading ? 'Uploading…' : 'Upload product image'}</label><p className="text-xs text-zinc-400 mt-1">Via ImgBB · max 5MB</p></div>
+          {(preview || form.image) ? <img src={preview || form.image} alt={form.name || 'Product preview'} className="w-20 h-20 rounded-2xl object-cover" /> : <span className="w-20 h-20 rounded-2xl bg-red-100 dark:bg-red-950 grid place-items-center text-red-600"><Camera /></span>}
+          <div>
+            <input ref={fileRef} type="file" accept={ACCEPTED_IMAGE_ACCEPT} onChange={onFile} className="peer sr-only" id="prod-img" />
+            <label htmlFor="prod-img" className="inline-flex min-h-11 items-center text-sm font-bold text-red-600 cursor-pointer rounded peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-1">{uploading ? 'Uploading…' : (preview || form.image) ? 'Change image' : 'Upload product image'}</label>
+            <p className="text-xs text-zinc-400 mt-1">JPG, PNG or WebP · max 5MB · uploaded via ImgBB</p>
+          </div>
+        </div>
+        <div>
+          <label htmlFor="product-image-url" className="text-xs font-bold text-zinc-500">Image URL (optional)</label>
+          <input id="product-image-url" type="url" inputMode="url" value={form.image} onChange={onImageUrl} placeholder="…or paste an image URL instead" className={`${inputCls} mt-1`} />
         </div>
         <div>
           <label htmlFor="product-name" className="text-xs font-bold text-zinc-500">Product name</label>
