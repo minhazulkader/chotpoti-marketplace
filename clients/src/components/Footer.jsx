@@ -7,7 +7,7 @@ export default function Footer() {
   useEffect(() => setYear(new Date().getFullYear()), []);
   return (
     <footer className="bg-[#170808] text-red-100/80 mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid sm:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-12 grid md:grid-cols-3 gap-8">
         <div>
           <div className="flex items-center gap-2 font-black text-white text-lg"><span className="w-8 h-8 rounded-lg bg-gradient-to-br from-red-700 to-orange-500 grid place-items-center"><Flame size={17} /></span> Chotpoti.</div>
           <p className="text-sm mt-3 text-red-100/60">Fresh chotpoti and fuska from trusted local vendors, made to order.</p>

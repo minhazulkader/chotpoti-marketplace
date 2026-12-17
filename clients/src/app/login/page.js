@@ -22,8 +22,8 @@ function LoginForm() {
   async function google() { await signInWithGoogle(params.get('redirect') || '/dashboard'); }
 
   return (
-    <div className="max-w-md mx-auto px-4 py-14">
-      <div className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-3xl p-7 shadow-sm">
+    <div className="max-w-md mx-auto px-4 py-10 sm:py-14">
+      <div className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-3xl p-5 sm:p-7 shadow-sm">
         <h1 className="text-2xl font-black">Welcome back</h1>
         <p className="text-sm text-zinc-500 mt-1">Log in to order, sell, or manage your dashboard.</p>
         {params.get('error') && <p role="alert" className="mt-4 text-sm bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">Sign-in failed. Please try again or use email login.</p>}
