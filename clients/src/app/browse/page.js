@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -11,13 +11,41 @@ function BrowseInner() {
   const [sort, setSort] = useState('newest'); const [minPrice, setMinPrice] = useState(''); const [maxPrice, setMaxPrice] = useState('');
   const [page, setPage] = useState(1); const [data, setData] = useState({ items: [], pages: 1, total: 0 });
   const [loading, setLoading] = useState(true); const [error, setError] = useState('');
+  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const inFlightRef = useRef(false); const mountedRef = useRef(false);
+  // Latest committed filter values, read by fetches so visibility-triggered
+  // refreshes always use the current filters/page (never stale closures).
+  const paramsRef = useRef(null);
+  useEffect(() => { paramsRef.current = { search: debouncedSearch, category, sort, minPrice, maxPrice, page }; });
+
+  // Debounce search typing (~300ms); all other filters fetch immediately.
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  // silent=true (visibility refresh): no skeleton/error flicker, keeps last
+  // good data on failure, and skips if a request is already in flight.
+  async function fetchProducts(silent = false) {
+    if (silent && inFlightRef.current) return;
+    inFlightRef.current = true;
+    if (!silent) { setLoading(true); setError(''); }
+    const { search: s, category: c, sort: so, minPrice: min, maxPrice: max, page: p } = paramsRef.current;
+    const q = new URLSearchParams({ search: s, category: c, sort: so, page: p, limit: 12 });
+    if (min) q.set('minPrice', min); if (max) q.set('maxPrice', max);
+    try { const d = await api.get(`/api/products?${q}`); if (mountedRef.current) { setData(d); setError(''); } }
+    catch (e) { if (!silent && mountedRef.current) setError(e.message); }
+    finally { inFlightRef.current = false; if (!silent && mountedRef.current) setLoading(false); }
+  }
 
   useEffect(() => {
-    setLoading(true); setError('');
-    const q = new URLSearchParams({ search, category, sort, page, limit: 12 });
-    if (minPrice) q.set('minPrice', minPrice); if (maxPrice) q.set('maxPrice', maxPrice);
-    api.get(`/api/products?${q}`).then(setData).catch(e => setError(e.message)).finally(() => setLoading(false));
-  }, [search, category, sort, minPrice, maxPrice, page]);
+    mountedRef.current = true;
+    const onVisibilityChange = () => { if (document.visibilityState === 'visible') fetchProducts(true); };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => { mountedRef.current = false; document.removeEventListener('visibilitychange', onVisibilityChange); };
+  }, []);
+
+  useEffect(() => { fetchProducts(); }, [debouncedSearch, category, sort, minPrice, maxPrice, page]);
 
   const input = 'w-full min-h-11 bg-white dark:bg-[#241010] border border-red-100 dark:border-red-900 rounded-xl px-3 py-2.5 text-base sm:text-sm outline-none focus:ring-2 focus:ring-red-500';
   return (
