@@ -18,6 +18,18 @@ export const api = {
   patch: (p, body) => apiFetch(p, { method: 'PATCH', body: JSON.stringify(body || {}) }),
   del: (p) => apiFetch(p, { method: 'DELETE' }),
 };
+// Product/profile image constraints shared by the upload forms. Mirrors the
+// server-side multer limit (5MB); the server re-validates type + size and
+// keeps the ImgBB API key server-side — never expose it in the frontend.
+export const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+export const ACCEPTED_IMAGE_ACCEPT = 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp';
+export function validateImageFile(file) {
+  if (!file) return 'No image provided';
+  if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) return 'Please choose a JPG, PNG or WebP image.';
+  if (file.size > MAX_IMAGE_BYTES) return 'Image must be under 5MB.';
+  return null;
+}
 export async function uploadImage(file) {
   const fd = new FormData(); fd.append('image', file);
   const res = await fetch(`${API_URL}/api/upload/image`, { method: 'POST', credentials: 'include', body: fd });
