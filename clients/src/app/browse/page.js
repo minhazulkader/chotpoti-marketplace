@@ -34,7 +34,7 @@ function BrowseInner() {
 
       {error && <p className="mt-6 bg-red-100 text-red-800 dark:bg-red-950 rounded-xl px-4 py-3 text-sm">Could not load products: {error}</p>}
       <p className="text-xs text-zinc-500 mt-4">{data.total} product{data.total === 1 ? '' : 's'} found</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-3">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 mt-3">
         {loading ? Array.from({ length: 6 }).map((_, i) => <ProductSkeleton key={i} />) : data.items.map(p => <ProductCard key={p.id} product={p} />)}
       </div>
       {!loading && data.items.length === 0 && !error && <div className="text-center py-16 bg-white dark:bg-[#241010] rounded-2xl border border-dashed border-red-200 mt-4"><p className="font-bold">Nothing matches those filters</p><p className="text-sm text-zinc-500 mt-1">Try a different search or clear the price range.</p></div>}
