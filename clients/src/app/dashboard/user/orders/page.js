@@ -1,12 +1,37 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api, formatPrice, formatDate, Badge } from '@/lib/api';
 import { PageHeader, EmptyState, th, td, btnGhost } from '@/components/DashboardShell';
 
 export default function MyOrders() {
   const [orders, setOrders] = useState([]); const [error, setError] = useState(''); const [busy, setBusy] = useState('');
-  async function load() { try { setOrders(await api.get('/api/orders/my')); } catch (e) { setError(e.message); } }
-  useEffect(() => { load(); }, []);
+  const pollInFlightRef = useRef(false); const mountedRef = useRef(false);
+  // silent=true is used by background polling: it skips overlapping requests,
+  // never raises the error banner, and keeps the last good data on failure.
+  async function load(silent = false) {
+    if (silent && pollInFlightRef.current) return;
+    pollInFlightRef.current = true;
+    try { const data = await api.get('/api/orders/my'); if (mountedRef.current) setOrders(data); }
+    catch (e) { if (!silent && mountedRef.current) setError(e.message); }
+    finally { pollInFlightRef.current = false; }
+  }
+  useEffect(() => {
+    mountedRef.current = true;
+    load();
+    let intervalId = null;
+    const startPolling = () => {
+      if (intervalId) return;
+      intervalId = setInterval(() => { if (!document.hidden) load(true); }, 5000);
+    };
+    const stopPolling = () => { if (intervalId) { clearInterval(intervalId); intervalId = null; } };
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') { load(true); startPolling(); }
+      else stopPolling();
+    };
+    startPolling();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => { mountedRef.current = false; stopPolling(); document.removeEventListener('visibilitychange', onVisibilityChange); };
+  }, []);
   async function cancel(id) {
     if (!confirm('Cancel this order?')) return;
     setBusy(id);
