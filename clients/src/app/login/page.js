@@ -26,6 +26,7 @@ function LoginForm() {
       <div className="bg-white dark:bg-[#241010] border border-red-100 dark:border-red-950 rounded-3xl p-7 shadow-sm">
         <h1 className="text-2xl font-black">Welcome back</h1>
         <p className="text-sm text-zinc-500 mt-1">Log in to order, sell, or manage your dashboard.</p>
+        {params.get('error') && <p role="alert" className="mt-4 text-sm bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 rounded-xl px-3 py-2">Sign-in failed. Please try again or use email login.</p>}
         <button onClick={google} className="mt-6 w-full border border-zinc-200 dark:border-zinc-700 rounded-full py-3 text-sm font-bold flex items-center justify-center gap-2 hover:bg-zinc-50 dark:hover:bg-zinc-800 cursor-pointer">
           <span className="font-black">G</span> Continue with Google
         </button>

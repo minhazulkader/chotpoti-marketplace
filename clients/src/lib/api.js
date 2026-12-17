@@ -1,4 +1,6 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+// In production this is the site's own origin, so calls go through the
+// Netlify /api/* proxy to the Express backend (same-origin cookies).
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
 export async function apiFetch(path, options = {}) {
   const res = await fetch(`${API_URL}${path}`, {
     credentials: 'include',

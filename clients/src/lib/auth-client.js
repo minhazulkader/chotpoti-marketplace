@@ -1,7 +1,10 @@
 import { createAuthClient } from 'better-auth/react';
 // Auth server lives on the Express backend — no Next.js API routes.
+// In production NEXT_PUBLIC_API_URL is this site's own origin, so auth calls
+// go through the Netlify /api/* proxy to Express (same-origin cookies,
+// frontend-domain OAuth callback). Locally it points at localhost:5000.
 export const authClient = createAuthClient({
-  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000',
+  baseURL: (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace(/\/+$/, ''),
 });
 export const { signIn, signUp, signOut, useSession } = authClient;
 
