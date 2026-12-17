@@ -34,6 +34,15 @@ a[href][aria-disabled="true"],
 [role="button"][aria-disabled="true"] {
   cursor: not-allowed;
 }
+/* Native dropdown options: browsers that render the option list themselves
+   (e.g. Chromium/Firefox on Windows/Linux) honour this; OS-drawn popups
+   (e.g. macOS Safari/Chrome) ignore custom option cursors. */
+select option {
+  cursor: pointer;
+}
+select option:disabled {
+  cursor: not-allowed;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
