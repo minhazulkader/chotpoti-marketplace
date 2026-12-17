@@ -34,8 +34,8 @@ export default function Home() {
             <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black leading-[1.05] max-w-2xl text-balance">Tangy chotpoti & crispy fuska, from vendors near you.</h1>
             <p className="mt-4 max-w-xl text-red-100/90">Browse approved stalls, pick your quantity, and your vendor prepares it fresh. Demo payment — pay on delivery.</p>
             <div className="mt-8 flex flex-col min-[430px]:flex-row flex-wrap gap-3">
-              <Link href="/browse" className="inline-flex min-h-12 items-center justify-center gap-2 bg-white text-red-800 font-bold px-6 py-3 rounded-full shadow-lg hover:scale-[1.02] transition">Browse Chotpoti <ArrowRight size={17} /></Link>
-              <Link href="/browse?category=Fuska" className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/40 font-bold px-6 py-3 rounded-full hover:bg-white/10">Order Fuska</Link>
+              <Link href="/browse" className="inline-flex min-h-12 items-center justify-center gap-2 bg-white text-red-800 font-bold px-6 py-3 rounded-full shadow-lg hover:scale-[1.02] transition">Browse Chotpoti & Fuska <ArrowRight size={17} /></Link>
+              <Link href="/browse?category=Fuska" className="inline-flex min-h-12 items-center justify-center gap-2 border border-white/40 font-bold px-6 py-3 rounded-full hover:bg-white/10">Order Now</Link>
             </div>
             <div className="mt-10 grid grid-cols-3 max-w-lg gap-4 sm:gap-6 text-center">
               <div><p className="text-xl sm:text-2xl font-black">{items.length}+</p><p className="text-xs text-red-100/70 mt-0.5">fresh listings</p></div>
