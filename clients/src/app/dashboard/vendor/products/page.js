@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Camera } from 'lucide-react';
+import { Camera, Upload } from 'lucide-react';
 import { api, formatPrice, Badge, uploadImage, validateImageFile, ACCEPTED_IMAGE_ACCEPT } from '@/lib/api';
 import { PageHeader, EmptyState, th, td, btnPrimary, btnGhost, inputCls, Modal } from '@/components/DashboardShell';
 
@@ -83,7 +83,7 @@ export default function VendorProducts() {
             {(editPreview || editing.image) ? <img src={editPreview || editing.image} alt={editing.name || 'Product preview'} className="w-20 h-20 rounded-2xl object-cover" /> : <span className="w-20 h-20 rounded-2xl bg-red-100 dark:bg-red-950 grid place-items-center text-red-600"><Camera /></span>}
             <div>
               <input ref={editFileRef} type="file" accept={ACCEPTED_IMAGE_ACCEPT} onChange={onEditFile} className="peer sr-only" id="edit-prod-img" />
-              <label htmlFor="edit-prod-img" className="inline-flex min-h-11 items-center text-sm font-bold text-red-600 cursor-pointer rounded peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-1">{editUploading ? 'Uploading…' : (editPreview || editing.image) ? 'Change image' : 'Upload product image'}</label>
+              <label htmlFor="edit-prod-img" className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-red-700 to-red-600 px-5 text-sm font-bold text-white shadow hover:opacity-90 peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-red-500 peer-focus-visible:ring-offset-2"><Upload size={16} />{editUploading ? 'Uploading…' : (editPreview || editing.image) ? 'Change Image' : 'Upload Product Image'}</label>
               <p className="text-xs text-zinc-400 mt-1">JPG, PNG or WebP · max 5MB · uploaded via ImgBB</p>
             </div>
           </div>
@@ -105,10 +105,6 @@ export default function VendorProducts() {
               <label htmlFor="edit-product-category" className="text-xs font-bold text-zinc-500">Category</label>
               <select id="edit-product-category" value={editing.category} onChange={e => setEditing({ ...editing, category: e.target.value })} className={`${inputCls} mt-1`}><option>Chotpoti</option><option>Fuska</option></select>
             </div>
-          </div>
-          <div>
-            <label htmlFor="edit-product-image" className="text-xs font-bold text-zinc-500">Image URL (optional)</label>
-            <input id="edit-product-image" value={editing.image || ''} onChange={e => { setEditing({ ...editing, image: e.target.value }); if (editPreviewRef.current) clearEditPreview(); }} placeholder="Image URL (optional)" className={`${inputCls} mt-1`} />
           </div>
           <p className="text-xs text-zinc-500">Saving an approved product sends it back to pending for re-approval.</p>
           <div className="flex gap-2 justify-end"><button type="button" onClick={() => setEditing(null)} className={btnGhost}>Cancel</button><button type="submit" disabled={editUploading} className={`${btnPrimary} cursor-pointer disabled:cursor-not-allowed`}>{editUploading ? 'Uploading…' : 'Save changes'}</button></div>
