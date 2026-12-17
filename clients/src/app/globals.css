@@ -17,6 +17,7 @@ a:focus-visible, button:focus-visible {
    role="button" controls show a pointer; disabled ones never do. */
 a[href],
 button:not(:disabled),
+select:not(:disabled),
 input[type="button"]:not(:disabled),
 input[type="submit"]:not(:disabled),
 input[type="reset"]:not(:disabled),
@@ -25,6 +26,7 @@ summary,
   cursor: pointer;
 }
 button:disabled,
+select:disabled,
 input[type="button"]:disabled,
 input[type="submit"]:disabled,
 input[type="reset"]:disabled,
