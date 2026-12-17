@@ -12,6 +12,26 @@ a:focus-visible, button:focus-visible {
   outline: 2px solid #dc2626;
   outline-offset: 2px;
 }
+/* Consistent pointer cursor for genuinely interactive elements only.
+   Enabled native buttons, links, button-type inputs, summaries, and
+   role="button" controls show a pointer; disabled ones never do. */
+a[href],
+button:not(:disabled),
+input[type="button"]:not(:disabled),
+input[type="submit"]:not(:disabled),
+input[type="reset"]:not(:disabled),
+summary,
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+button:disabled,
+input[type="button"]:disabled,
+input[type="submit"]:disabled,
+input[type="reset"]:disabled,
+a[href][aria-disabled="true"],
+[role="button"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
