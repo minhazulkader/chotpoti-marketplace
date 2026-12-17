@@ -19,6 +19,12 @@ const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL || 'http://localhost:5000',
   secret: process.env.BETTER_AUTH_SECRET, // required; assertEnv() above fails fast if unset
   trustedOrigins: [process.env.CLIENT_URL || 'http://localhost:3000'],
+  // OAuth callback failures redirect to the frontend login page (with ?error=…)
+  // instead of Better Auth's default relative /?error=… on the API origin,
+  // which previously landed users on the backend root JSON response.
+  onAPIError: {
+    errorURL: `${(process.env.CLIENT_URL || 'http://localhost:3000').replace(/\/+$/, '')}/login`,
+  },
   emailAndPassword: { enabled: true, requireEmailVerification: false },
   socialProviders,
   advanced: {

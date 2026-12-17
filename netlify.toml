@@ -5,3 +5,13 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Proxy all API traffic to the Express backend so Better Auth runs
+# same-origin (first-party cookies, frontend-domain OAuth callback).
+# force=true takes precedence over Next.js routing; this site has no
+# Next.js API routes, so nothing under /api/ is served by Next.js.
+[[redirects]]
+  from = "/api/*"
+  to = "https://chotpoti-api.onrender.com/api/:splat"
+  status = 200
+  force = true
