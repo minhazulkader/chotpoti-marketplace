@@ -111,7 +111,7 @@ export default function VendorProducts() {
             <input id="edit-product-image" value={editing.image || ''} onChange={e => { setEditing({ ...editing, image: e.target.value }); if (editPreviewRef.current) clearEditPreview(); }} placeholder="Image URL (optional)" className={`${inputCls} mt-1`} />
           </div>
           <p className="text-xs text-zinc-500">Saving an approved product sends it back to pending for re-approval.</p>
-          <div className="flex gap-2 justify-end"><button type="button" onClick={() => setEditing(null)} className={btnGhost}>Cancel</button><button type="submit" disabled={editUploading} className={btnPrimary}>{editUploading ? 'Uploading…' : 'Save changes'}</button></div>
+          <div className="flex gap-2 justify-end"><button type="button" onClick={() => setEditing(null)} className={btnGhost}>Cancel</button><button type="submit" disabled={editUploading} className={`${btnPrimary} cursor-pointer disabled:cursor-not-allowed`}>{editUploading ? 'Uploading…' : 'Save changes'}</button></div>
         </form>
       </Modal>}
     </div>
