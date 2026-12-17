@@ -36,11 +36,13 @@ a[href][aria-disabled="true"],
 }
 /* Native dropdown options: browsers that render the option list themselves
    (e.g. Chromium/Firefox on Windows/Linux) honour this; OS-drawn popups
-   (e.g. macOS Safari/Chrome) ignore custom option cursors. */
-select option {
+   (e.g. macOS Safari/Chrome) ignore custom option cursors.
+   Attribute selectors are used deliberately: the production CSS pipeline
+   was observed to drop the plain `option` / `option:disabled` rules. */
+select:not(:disabled) option:not([disabled]) {
   cursor: pointer;
 }
-select option:disabled {
+select option[disabled] {
   cursor: not-allowed;
 }
 @media (prefers-reduced-motion: reduce) {
