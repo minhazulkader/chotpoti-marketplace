@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Flame, ArrowRight, ShieldCheck, Bike, ChefHat } from 'lucide-react';
 import { api } from '@/lib/api';
@@ -7,7 +7,23 @@ import ProductCard, { ProductSkeleton } from '@/components/ProductCard';
 
 export default function Home() {
   const [items, setItems] = useState([]); const [loading, setLoading] = useState(true); const [error, setError] = useState('');
-  useEffect(() => { api.get('/api/products?limit=6&sort=newest').then(d => setItems(d.items)).catch(e => setError(e.message)).finally(() => setLoading(false)); }, []);
+  const inFlightRef = useRef(false); const mountedRef = useRef(false);
+  // silent=true (visibility refresh): no skeleton flicker, no new error
+  // banner, keeps last good items on failure, skips if already in flight.
+  async function load(silent = false) {
+    if (silent && inFlightRef.current) return;
+    inFlightRef.current = true;
+    try { const d = await api.get('/api/products?limit=6&sort=newest'); if (mountedRef.current) { setItems(d.items); setError(''); } }
+    catch (e) { if (!silent && mountedRef.current) setError(e.message); }
+    finally { inFlightRef.current = false; if (!silent && mountedRef.current) setLoading(false); }
+  }
+  useEffect(() => {
+    mountedRef.current = true;
+    load();
+    const onVisibilityChange = () => { if (document.visibilityState === 'visible') load(true); };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    return () => { mountedRef.current = false; document.removeEventListener('visibilitychange', onVisibilityChange); };
+  }, []);
   return (
     <div>
       <section className="relative overflow-hidden bg-gradient-to-br from-[#3b0a0a] via-red-800 to-orange-600 text-white">
